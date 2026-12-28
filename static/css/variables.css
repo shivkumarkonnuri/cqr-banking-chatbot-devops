@@ -1,0 +1,45 @@
+:root {
+  /* Brand */
+  --app-primary: #3B82F6;
+  --app-primary-hover: #2563EB;
+  --app-secondary: #06B6D4;
+  --app-gradient: linear-gradient(135deg, #3B82F6, #06B6D4);
+
+  /* Backgrounds */
+  --app-bg: #080D18;
+  --app-sidebar: #0C1220;
+  --app-surface: #111827;
+  --app-surface-raised: #182235;
+  --app-surface-hover: #202D42;
+
+  /* Borders */
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --app-text: #F3F6FC;
+  --app-text-secondary: #A0AEC0;
+  --app-text-muted: #718096;
+
+  /* Status */
+  --app-success: #34D399;
+  --app-warning: #FBBF24;
+  --app-danger: #F87171;
+  --app-info: #60A5FA;
+
+  /* Effects */
+  --app-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --app-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --app-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.4);
+
+  /* Layout */
+  --app-sidebar-width: 260px;
+  --app-topbar-height: 68px;
+
+  /* Shape and animation */
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 18px;
+  --app-radius-xl: 24px;
+  --app-transition: 180ms ease;
+}

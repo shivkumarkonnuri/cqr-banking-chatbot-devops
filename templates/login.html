@@ -1,0 +1,117 @@
+{% extends "_base.html" %}
+{% block title %}CQR Banking Assistant — {{ "Staff" if portal == "staff" else "Customer" }} Login{% endblock %}
+{% block content %}
+<div class="login-page-bg">
+<div class="auth-shell">
+  <div class="auth-hero">
+    <div class="auth-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 240 240" fill="none">
+        <circle cx="120" cy="120" r="92" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/>
+        <circle cx="120" cy="120" r="68" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M120 42 177 64v48c0 42-24 69-57 87-33-18-57-45-57-87V64l57-22Z" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+        <path d="m91 119 19 19 40-43" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="120" cy="120" r="105" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="4 9"/>
+      </svg>
+    </div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </span>
+      <span class="brand-title">CQR Assistant</span>
+    </div>
+
+    <div class="auth-tabs">
+      <a href="/login/customer" class="{{ 'active' if portal == 'customer' }}">Customer</a>
+      <a href="/login/staff" class="{{ 'active' if portal == 'staff' }}">Staff</a>
+    </div>
+
+    {% if portal == "staff" %}
+      <div class="auth-title">Sign in to the staff console</div>
+      <div class="auth-sub">Review and manage customer cases across every team.</div>
+    {% else %}
+      <div class="auth-title">{{ "Enter your one-time password" if otp_step else "Sign in to your account" }}</div>
+      <div class="auth-sub">{{ "We've sent a one-time code to your registered number." if otp_step else "Tell us what's wrong and we'll take a look." }}</div>
+    {% endif %}
+
+    {% if error %}
+      <div class="auth-error"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg> {{ error }}</div>
+    {% endif %}
+
+    {% if portal == "staff" %}
+      <form method="post" class="js-secure-submit">
+        <div class="mb-3">
+          <label class="form-label" for="username">Staff username</label>
+          <input class="form-control-admio" id="username" name="username" required autocomplete="username">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-control-admio" id="password" type="password" name="password" required autocomplete="current-password">
+        </div>
+        <button class="btn-admio btn-ai" style="width:100%; justify-content:center;" type="submit">Sign in</button>
+      </form>
+
+    {% elif otp_step %}
+      <form method="post" class="js-secure-submit">
+        <input type="hidden" name="step" value="verify_otp">
+        <div class="mb-3">
+          <label class="form-label">Mobile number</label>
+          <input class="form-control-admio" value="{{ masked_mobile }}" disabled>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="otp">One-time password</label>
+          <input class="form-control-admio" id="otp" name="otp" required autocomplete="one-time-code" inputmode="numeric" maxlength="6" autofocus>
+        </div>
+        <button class="btn-admio btn-ai" style="width:100%; justify-content:center;" type="submit">Verify OTP</button>
+      </form>
+      <form method="post" class="text-center mt-2">
+        <input type="hidden" name="step" value="change_number">
+        <button type="submit" class="btn-admio btn-ghost btn-sm">Change mobile number</button>
+      </form>
+
+    {% else %}
+      <form method="post">
+        <input type="hidden" name="step" value="request_otp">
+        <div class="mb-3">
+          <label class="form-label" for="mobile">Mobile number</label>
+          <input class="form-control-admio" id="mobile" name="mobile" required autocomplete="tel" inputmode="numeric" autofocus>
+        </div>
+        <button class="btn-admio btn-ai" style="width:100%; justify-content:center;" type="submit">Send OTP</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+</div>
+
+<!-- "God-level" login animation overlay: a padlock unlocking (shackle
+     swings open) followed by a drawn checkmark, shown only after a
+     successful sign-in/OTP-verify is confirmed via the intercepted fetch
+     below - never shown on failure, so it can't lie about the outcome.
+     Hidden by default; JS toggles .active. -->
+<div class="unlock-overlay" id="unlockOverlay">
+  <svg class="unlock-lock" viewBox="0 0 120 140" width="120" height="140">
+    <defs>
+      <linearGradient id="unlockGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3B82F6"/>
+        <stop offset="100%" stop-color="#06B6D4"/>
+      </linearGradient>
+    </defs>
+    <!-- shackle: rotates open around its bottom-left anchor -->
+    <path class="unlock-shackle" d="M35 60 V40 a25 25 0 0 1 50 0 V60"
+          fill="none" stroke="url(#unlockGrad)" stroke-width="9" stroke-linecap="round"/>
+    <!-- body -->
+    <rect class="unlock-body" x="22" y="58" width="76" height="58" rx="12" fill="url(#unlockGrad)"/>
+    <!-- checkmark, drawn via stroke-dashoffset after the shackle opens -->
+    <path class="unlock-check" d="M40 90 L55 105 L82 76"
+          fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="unlock-text" id="unlockText">Access granted</div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/login.js"></script>
+{% endblock %}

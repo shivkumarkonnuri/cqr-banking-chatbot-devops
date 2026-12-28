@@ -1,0 +1,153 @@
+/* =========================================================
+   CQR Banking Assistant - Responsive layout
+   ========================================================= */
+
+/* Tablets and smaller desktops */
+
+@media (max-width: 1100px) {
+  :root {
+    --app-sidebar-width: 230px;
+  }
+
+  .app-content {
+    padding: 24px;
+  }
+}
+
+/* Tablets and mobile devices */
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .app-topbar {
+    min-height: 60px;
+    padding: 0 16px;
+  }
+
+  .app-content {
+    padding: 20px 16px;
+  }
+
+  .sidebar-toggle {
+    display: grid;
+  }
+
+  .sidebar-overlay.is-visible {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    display: block;
+    background: rgba(0, 0, 0, .65);
+    backdrop-filter: blur(3px);
+  }
+
+  .chat-layout {
+    height: calc(100vh - 150px);
+    min-height: 420px;
+  }
+
+  .chat-messages {
+    padding: 16px;
+  }
+
+  .chat-composer {
+    padding: 12px;
+  }
+
+  .chat-message {
+    max-width: 95%;
+  }
+}
+
+/* Small mobile devices */
+
+@media (max-width: 480px) {
+  .app-content {
+    padding: 14px 12px;
+  }
+
+  .app-topbar {
+    padding: 0 12px;
+  }
+
+  .page-heading {
+    font-size: 13px;
+  }
+
+  .page-subheading {
+    font-size: 10px;
+  }
+
+  .app-card-header {
+    padding: 14px;
+  }
+
+  .app-card-body {
+    padding: 15px;
+  }
+
+  .chat-layout {
+    height: calc(100dvh - 130px);
+    min-height: 380px;
+    border-radius: var(--app-radius-md);
+  }
+
+  .chat-header {
+    padding: 12px 14px;
+  }
+
+  .chat-messages {
+    gap: 14px;
+    padding: 14px 10px;
+  }
+
+  .chat-message {
+    max-width: 98%;
+    gap: 7px;
+  }
+
+  .chat-message-avatar {
+    width: 26px;
+    height: 26px;
+  }
+
+  .chat-bubble {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .chat-composer {
+    padding: 10px;
+  }
+
+  .chat-input-wrapper {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .chat-send-button,
+  .chat-voice-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .case-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

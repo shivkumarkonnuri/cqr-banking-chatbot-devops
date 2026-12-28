@@ -1,0 +1,12 @@
+Flask>=3.1,<4
+python-dotenv>=1.0,<2
+requests>=2.31,<3
+psycopg2-binary>=2.9,<3
+Flask-Limiter>=3.5,<4
+gunicorn>=23,<24
+
+# --- Speech (TTS/STT) -------------------------------------------------
+# Both run on CPU (no CUDA needed) and are light enough for a laptop
+# iGPU/CPU. See README's "Voice (TTS/STT)" section for model downloads.
+faster-whisper>=1.0,<2
+piper-tts>=1.2,<2

@@ -1,0 +1,45 @@
+{% extends "_base.html" %}
+{% block title %}My cases — CQR Assistant{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">My cases</h1>
+    <p class="page-subtitle">Every issue you've raised, and where it stands right now.</p>
+  </div>
+  <div class="page-header-actions">
+    <a href="/customer/new" class="btn-admio btn-ai"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Raise an issue</a>
+  </div>
+</div>
+
+<div class="admio-card">
+  <div class="admio-card-body p-0">
+    <div class="admio-table-wrapper">
+      <table class="admio-table w-100">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Team</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="casesTableBody">
+          <tr><td colspan="5" style="text-align:center; padding:32px; color:var(--tmv-text-secondary);">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="emptyState" class="empty-state" style="display:none;">
+  <div class="empty-illustration" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="10" y="8" width="44" height="48" rx="6" stroke="currentColor" stroke-width="2"/><path d="M21 23h22M21 32h22M21 41h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="48" r="10" fill="currentColor"/><path d="m44 48 3 3 5-6" stroke="#101827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="empty-title">No cases yet</div>
+  <div class="empty-sub">You haven't raised any cases yet. Once you do, you'll be able to track their status here.</div>
+  <a href="/customer/new" class="btn-admio btn-ai" style="margin-top:14px;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Raise an issue</a>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/case_list.js" data-role="customer"></script>
+{% endblock %}

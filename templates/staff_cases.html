@@ -1,0 +1,60 @@
+{% extends "_base.html" %}
+{% block title %}All cases — CQR Assistant{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">All cases</h1>
+    <p class="page-subtitle">Across every customer and team, filterable and searchable.</p>
+  </div>
+  <div class="page-header-actions">
+    <a href="/staff/new" class="btn-admio btn-ai"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Raise on behalf</a>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <input class="form-control-admio" id="filterQ" placeholder="Search customer or case text…">
+  <select class="app-select" id="filterStatus">
+    <option value="">All statuses</option>
+    {% for s in statuses %}
+      <option value="{{ s }}">{{ s.replace('_', ' ') }}</option>
+    {% endfor %}
+  </select>
+  <select class="app-select" id="filterTeam">
+    <option value="">All teams</option>
+    {% for t in teams %}
+      <option value="{{ t }}">{{ t }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<div class="admio-card">
+  <div class="admio-card-body p-0">
+    <div class="admio-table-wrapper">
+      <table class="admio-table w-100">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Case</th>
+            <th>Team</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="casesTableBody">
+          <tr><td colspan="6" style="text-align:center; padding:32px; color:var(--tmv-text-secondary);">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="emptyState" class="empty-state" style="display:none;">
+  <div class="empty-illustration" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="10" y="8" width="44" height="48" rx="6" stroke="currentColor" stroke-width="2"/><path d="M21 23h22M21 32h22M21 41h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="48" r="10" fill="currentColor"/><path d="m44 48 3 3 5-6" stroke="#101827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="empty-title">No matching cases</div>
+  <div class="empty-sub">No cases match these filters. Try widening your search or clearing a filter.</div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/case_list.js" data-role="staff"></script>
+{% endblock %}
