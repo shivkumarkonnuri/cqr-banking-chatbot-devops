@@ -9,21 +9,54 @@
 # attempt fail on a cold start.
 set -e
 
+# PostgreSQL connection retry configurations
+MAX_RETRIES=30
+RETRY_INTERVAL=2
+RETRY_COUNT=0
+
 echo "Waiting for PostgreSQL..."
+
 until python -c "
 import sys, psycopg2
 from db import get_connection_string
-try:
-    psycopg2.connect(get_connection_string()).close()
-except psycopg2.OperationalError:
-    sys.exit(1)
+
+conn = psycopg2.connect(get_connection_string())
+conn.close()
 "; do
-  sleep 1
+
+   RETRY_COUNT=$((RETRY_COUNT + 1))
+
+   if [ "$RETRY_COUNT" -ge "$MAX_RETRIES" ]; then
+	   echo "ERROR: PostgreSQL is unavailable after $MAX_RETRIES attempts"
+	   exit 1
+   fi
+
+   echo "PostgreSQL not ready. $RETRY_COUNT/$MAX_RETRIES..."
+   sleep "$RETRY_INTERVAL"
+
 done
-echo "PostgreSQL is up."
 
-echo "Running init_db.py..."
-python init_db.py
+echo "PostgreSQL is available."
 
-echo "Starting app..."
-exec python app.py
+# Initialize database only in development
+if [ "$APP_ENV" = "development" ]; then
+    echo "Development environment detected."
+    echo "Initializing database..."
+    python init_db.py
+else
+    echo "Production environment detected."
+    echo "Skipping development database initialization."
+fi
+
+echo "Starting application with Gunicorn"
+#exec gunicorn --bind 0.0.0.0:5000 --workers 2 --timeout 180 app:app
+
+
+exec gunicorn \
+    --bind 0.0.0.0:5000 \
+    --workers 2 \
+    --timeout 180 \
+    --access-logfile - \
+    --error-logfile - \
+    --log-level info \
+    app:app

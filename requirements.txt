@@ -9,4 +9,5 @@ gunicorn>=23,<24
 # Both run on CPU (no CUDA needed) and are light enough for a laptop
 # iGPU/CPU. See README's "Voice (TTS/STT)" section for model downloads.
 faster-whisper>=1.0,<2
+av>=11,<19
 piper-tts>=1.2,<2
