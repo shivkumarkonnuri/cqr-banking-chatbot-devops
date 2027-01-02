@@ -314,3 +314,6 @@ docker-compose.override.yaml
 *.mp3
 *.ogg
 secrets/
+
+# Database backups
+backups/
