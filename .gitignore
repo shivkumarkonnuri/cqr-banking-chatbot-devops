@@ -313,3 +313,4 @@ docker-compose.override.yaml
 *.wav
 *.mp3
 *.ogg
+secrets/

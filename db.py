@@ -47,7 +47,23 @@ PG_HOST = os.getenv("PG_HOST", "localhost")
 PG_PORT = os.getenv("PG_PORT", "5432")
 PG_DATABASE = os.getenv("PG_DATABASE") or os.getenv("POSTGRES_DB", "")
 PG_USER = os.getenv("PG_USER") or os.getenv("POSTGRES_USER", "")
-PG_PASSWORD = os.getenv("PG_PASSWORD") or os.getenv("POSTGRES_PASSWORD", "")
+
+def read_secret_file(env_name):
+    secret_path = os.getenv(env_name)
+
+    if not secret_path:
+        return ""
+
+    with open(secret_path, encoding="utf-8") as secret_file:
+        return secret_file.read().rstrip("\r\n")
+
+
+PG_PASSWORD = (
+    read_secret_file("PG_PASSWORD_FILE")
+    or read_secret_file("POSTGRES_PASSWORD_FILE")
+    or os.getenv("PG_PASSWORD")
+    or os.getenv("POSTGRES_PASSWORD", "")
+)
 
 # Kept for backwards compatibility with anything printing "where's the
 # data" (e.g. app.py's startup banner) — describes the target instead of

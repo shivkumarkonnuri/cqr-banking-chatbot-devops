@@ -4,10 +4,19 @@ services:
     container_name: cqr-postgres
     restart: unless-stopped
 
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+
+    secrets:
+      - db_password
 
     ports:
       - "5432:5432"
@@ -26,12 +35,18 @@ services:
     container_name: cqr-ollama
     restart: unless-stopped
 
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
     cpus: 4.0
     mem_reservation: 3g
     mem_limit: 4g
-    
+
     ports:
-      - "11434:11434"    
+      - "11434:11434"
 
     volumes:
       - ollama_data:/root/.ollama
@@ -47,9 +62,28 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: cqr-banking-chatbot-devops-cqr:optimized
 
     container_name: cqr-app
     restart: unless-stopped
+
+    cap_drop:
+      - ALL
+
+    read_only: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    pids_limit: 128
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=100m
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
     env_file:
       - .env
@@ -62,7 +96,11 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL}
       HF_HOME: /home/appuser/.cache/huggingface
       TTS_VOICE_DIR: /app/voices
-    
+      POSTGRES_PASSWORD: ""
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+
+    secrets:
+      - db_password
     ports:
       - "5000:5000"
 
@@ -74,7 +112,7 @@ services:
       postgres:
         condition: service_healthy
       ollama:
-        condition: service_healthy      
+        condition: service_healthy
 
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/login/customer', timeout=5)"]
@@ -88,3 +126,7 @@ volumes:
   ollama_data:
   whisper_cache:
   tts_voices:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
